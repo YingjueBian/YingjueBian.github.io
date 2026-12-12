@@ -1,9 +1,9 @@
 ---
-permalink: /
-title: "Hi, this is Yingjue Bian, a BME student"
+permalink: /about/
+redirect_to: /
+title: "Yingjue Bian"
 author_profile: true
 redirect_from: 
-  - /about/
   - /about.html
 ---
 

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yingjue Bian · NeuroAI at the University of Washington</title>
+  <meta name="description" content="Yingjue Bian is an ECE Ph.D. student at the University of Washington interested in neural decoding, neural foundation models and AI for Science.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    const useTech = new URLSearchParams(location.search).get('style') !== 'classic';
+    const themeKey = useTech ? 'tech-theme' : 'theme';
+    if (useTech) document.documentElement.dataset.style = 'tech';
+    let preferredTheme = useTech ? 'dark' : 'light';
+    try { preferredTheme = localStorage.getItem(themeKey) || preferredTheme } catch {}
+    document.documentElement.dataset.theme = preferredTheme;
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tech.css">
+  <script src="signals.js?v=2" defer></script>
+  <script src="site.js" defer></script>
+  <script src="research.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.2 7.6h3V19h-3ZM6.7 5a1.72 1.72 0 1 0 0 3.44 1.72 1.72 0 1 0 0-3.44Zm3.8 4.6V19h3v-4.65c0-1.53.49-2.37 1.73-2.37 1.16 0 1.53.8 1.53 2.37V19h3v-5.43c0-2.65-1-4.2-3.43-4.2-1.27 0-2.26.62-2.91 1.6V9.6Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.23.75-.53v-2.04c-3.06.67-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.48 10.48 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.15-5.04 5.43.4.35.75 1.02.75 2.07v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+</svg>
+<div class="ambient" aria-hidden="true">
+  <svg viewBox="0 0 100 900" preserveAspectRatio="none" focusable="false">
+    <path id="fiber-left" pathLength="100" d="M-10 4 C86 106 76 151 35 222 S-11 347 42 416 S83 536 33 628 S7 760 75 906"/>
+    <path d="M-18 64 C45 123 76 178 29 271 S3 369 59 425 S52 592 18 641 S23 787 48 825"/>
+    <path d="M66 -9 C4 153 92 195 46 275 S-12 357 28 441 S73 571 29 676 S29 836 90 886"/>
+    <use class="pulse" href="#fiber-left"/>
+    <use class="pulse halo" href="#fiber-left"/>
+  </svg>
+  <svg viewBox="0 0 100 900" preserveAspectRatio="none" focusable="false">
+    <path id="fiber-right" pathLength="100" d="M10 -5 C88 102 20 193 24 264 S87 386 49 482 S-14 603 35 687 S73 805 11 908"/>
+    <path d="M-12 46 C81 110 17 178 43 281 S79 391 25 484 S9 604 51 696 S37 847 6 886"/>
+    <path d="M19 -6 C39 137 -3 154 12 247 S77 426 55 505 S17 606 19 684 S87 785 20 901"/>
+    <use class="pulse" href="#fiber-right"/>
+    <use class="pulse halo" href="#fiber-right"/>
+  </svg>
+</div>
+<a class="skip" href="#about">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#about"><img src="assets/mark.svg" alt="" width="36" height="36">Yingjue Bian</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors &amp; Teaching</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-button" id="theme" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
+      <button class="icon-button" id="toggle" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="about" class="hero" aria-labelledby="name">
+    <div class="banner">
+      <div class="neural-art">
+        <canvas id="signals" aria-hidden="true"></canvas>
+        <button id="fire" type="button" aria-label="Trigger a neural impulse" title="Trigger a neural impulse">
+          <canvas id="impulses" aria-hidden="true"></canvas>
+        </button>
+        <button id="motion" type="button" aria-label="Pause animation" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+      </div>
+      <div class="wrap intro">
+        <h1 id="name">Yingjue Bian <span lang="zh-Hans">卞盈珏</span></h1>
+        <div class="role">Ph.D. Student in Electrical &amp; Computer Engineering</div>
+        <a class="school" href="https://www.ece.uw.edu/">University of Washington</a>
+        <div class="contacts">
+          <a href="mailto:yjbian@uw.edu"><svg><use href="#mail"/></svg>Email</a>
+          <a href="https://github.com/YingjueBian"><svg><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/yjbian/"><svg><use href="#linkedin"/></svg>LinkedIn</a>
+          <a href="assets/Yingjue-Bian-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF)"><svg><use href="#file"/></svg>CV</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap profile">
+      <div class="portrait"><img src="assets/yingjue.png" alt="Yingjue Bian" width="800" height="1120"></div>
+      <div class="bio">
+        <h2>About me</h2>
+        <p>I study how the brain represents information and how to use neural signals to build reliable brain–computer interfaces. I’m also interested in AI, especially how models learn from experience and adapt to new tasks.</p>
+        <p>I’m advised by <a href="https://amath.washington.edu/people/eli-shlizerman">Prof. Eli Shlizerman</a> in the <a href="https://faculty.washington.edu/shlizee/NW/team.html">NeuroAI Lab</a>. I also work closely with <a href="https://apexhao.github.io/">Dr. Hao Fang</a>.</p>
+        <p>As an undergraduate at Southeast University, I worked on noninvasive BCIs during a research visit to <a href="https://en.westlake.edu.cn/faculty/mohamad-sawan.html">Prof. Mohamad Sawan</a>’s lab at Westlake University.</p>
+        <p>I then turned to visual perception for my master’s at Carnegie Mellon University. With my advisor, <a href="https://www.ni.cmu.edu/~tai/">Prof. Tai Sing Lee</a>, I studied how the visual cortex represents shape and texture. I also worked briefly as an algorithm engineer at Wiraxon.</p>
+        <p>If you’d like to collaborate on a project in NeuroAI, BCIs, or AI for Science, I’d love to <a href="mailto:yjbian@uw.edu?subject=Research%20collaboration">hear from you</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section id="research" class="wrap block">
+    <h2>Research interests</h2>
+    <div class="topics">
+      <button class="topic" data-topic="decoding" aria-haspopup="dialog">
+        <span class="illustration" aria-hidden="true"></span>
+        <span class="title">Neural Decoding <svg><use href="#arrow"/></svg></span>
+        <span class="question">How can we infer perceptions and intentions from neural activity?</span>
+      </button>
+      <button class="topic" data-topic="learning" aria-haspopup="dialog">
+        <span class="illustration" aria-hidden="true"></span>
+        <span class="title">Neural Foundation Models <svg><use href="#arrow"/></svg></span>
+        <span class="question">Can one model of brain activity generalize across people and tasks?</span>
+      </button>
+      <button class="topic" data-topic="ai" aria-haspopup="dialog">
+        <span class="illustration" aria-hidden="true"></span>
+        <span class="title">AI for Science <svg><use href="#arrow"/></svg></span>
+        <span class="question">How can AI turn patterns in data into testable hypotheses?</span>
+      </button>
+    </div>
+  </section>
+  <section id="publications" class="wrap block">
+    <h2>Selected publications</h2>
+    <article>
+      <time>2026</time>
+      <div>
+        <h3><a href="https://doi.org/10.1109/TNSRE.2026.3750387">Mirror Neural System in Hands Motor Imagery With Pictures and Videos Guidance: An EEG-fNIRS Study <svg><use href="#arrow"/></svg></a></h3>
+        <p><strong>Yingjue Bian</strong>, Yun-Hsuan Chen, Yuchen Xu, Wenyao Zheng, Mohamad Sawan</p>
+        <p class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering</p>
+        <div class="paper-links"><a href="https://pubmed.ncbi.nlm.nih.gov/42986730/">PubMed</a><button data-cite="0">BibTeX</button></div>
+      </div>
+    </article>
+    <article>
+      <time>2026</time>
+      <div>
+        <h3><a href="https://doi.org/10.1093/cercor/bhaf345">Computational constraints underlying shape and texture functional domain organization in macaque V4 <svg><use href="#arrow"/></svg></a></h3>
+        <p>Dunhan Jiang, Tianye Wang, <strong>Yingjue Bian</strong>, Shiming Tang, Tai Sing Lee</p>
+        <p class="venue">Cerebral Cortex</p>
+        <div class="paper-links"><a href="https://pubmed.ncbi.nlm.nih.gov/41701643/">PubMed</a><a href="https://github.com/777dunhan/topoV4">Code</a><button data-cite="1">BibTeX</button></div>
+      </div>
+    </article>
+    <article>
+      <time>2025</time>
+      <div>
+        <h3><a href="https://arxiv.org/abs/2511.22050">Integrative characterization of the topography of V4 neural codes using deep learning approaches <svg><use href="#arrow"/></svg></a></h3>
+        <p><strong>Yingjue Bian</strong>, Tianye Wang, Shiming Tang, Tai Sing Lee</p>
+        <p class="venue">arXiv preprint</p>
+        <div class="paper-links"><a href="https://arxiv.org/pdf/2511.22050">PDF</a><button data-cite="2">BibTeX</button></div>
+      </div>
+    </article>
+  </section>
+  <section id="education" class="wrap block">
+    <h2>Education</h2>
+    <div class="history">
+      <article><time>2026 – Present</time><div><h3>University of Washington</h3><p>Ph.D. student in Electrical &amp; Computer Engineering</p></div></article>
+      <article><time>2024 – 2025</time><div><h3>Carnegie Mellon University</h3><p>M.S. in Biomedical Engineering · Research track</p></div></article>
+      <article><time>2020 – 2024</time><div><h3>Southeast University</h3><p>B.Eng. in Biomedical Engineering</p></div></article>
+    </div>
+  </section>
+  <section id="honors" class="wrap block" aria-labelledby="honors-heading">
+    <h2 id="honors-heading">Honors</h2>
+    <ul class="entries">
+      <li>
+        <span>BME Research Excellence Award <span class="detail">· Carnegie Mellon University</span></span>
+        <time datetime="2025">Summer 2025</time>
+      </li>
+      <li>
+        <span>National Biomedical Engineering Innovation Design Competition <span class="detail">· Third prize (national and provincial)</span></span>
+        <time datetime="2023">2023</time>
+      </li>
+      <li>
+        <span>Challenge Cup National College Student Business Plan Competition <span class="detail">· First prize (university round)</span></span>
+        <time title="Academic year">2021–2022</time>
+      </li>
+      <li>
+        <span>Outstanding Student Association Leader <span class="detail">· Southeast University</span></span>
+        <time title="Academic year">2021–2022</time>
+      </li>
+    </ul>
+  </section>
+  <section id="teaching" class="wrap block" aria-labelledby="teaching-heading">
+    <h2 id="teaching-heading">Teaching</h2>
+    <p class="teaching-role">Teaching Assistant · UW EE P 596 · <a href="https://www.ee.washington.edu/people/jimin-kim/">Prof. Jimin Kim</a></p>
+    <ul class="entries">
+      <li>
+        <span>Advanced Methods in Applied Deep Learning</span>
+        <time>Winter 2027 <span>(upcoming)</span></time>
+      </li>
+      <li>
+        <span>Foundations of Deep Learning</span>
+        <time>Autumn 2026</time>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Yingjue Bian</span><a href="mailto:yjbian@uw.edu">yjbian@uw.edu</a><a href="#about">Back to top <svg><use href="#up"/></svg></a></footer>
+<dialog aria-labelledby="dialog-title">
+  <form method="dialog"><button class="icon-button" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <h2 id="dialog-title"></h2>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>
